@@ -1,5 +1,5 @@
 object paquete {
-  var destino = null
+  var destino = puentebrooklyn
   var pago = false
 
   method pagar() {
@@ -10,11 +10,11 @@ object paquete {
     return pago
   }
 
-  method cambiarDestino(_destino) {
+  method destino(_destino) {
     destino = _destino
   }
 
-  method puedeSerEntregadoEnPor(destino,mensajero) {
+  method puedeSerEntregadoPorEn(mensajero) {
     return self.estaPagado() && destino.puedeDejarPasar(mensajero)
   }
 
@@ -71,23 +71,23 @@ object neo {
 
 object saraconnor {
   var peso = 0
-  var vehiculo = camion
+	var vehiculo = camion
 
-  method cambiarPeso(_peso){
-    peso = _peso
-  }
+	method peso() {
+		return peso + vehiculo.peso()
+	}
 
-  method pesoNuevoCon(vehiculo) {
-     peso + vehiculo.peso()
-  }
+	method vehiculo(_vehiculo) {
+		vehiculo = _vehiculo
+	}
 
-  method cambiarVehiculo(_vehiculo){
-    vehiculo = _vehiculo
-  }
-
-  method puedeLlamar() {
-    return false
-  }
+	method puedeLlamar() {
+		return false
+	}
+	
+	method peso(_peso){ // peso es configurable
+		peso = _peso
+	}
 }
 
 object moto {
@@ -100,14 +100,10 @@ object camion{
     var acoplados = 0
 
     method peso() {
-      500 + (acoplados * 500)
+      return 500 + (acoplados * 500)
     }
 
-    method acoplados(cantidad){
-        acoplados = acoplados * cantidad
-    }
-
-    method cambiarAcoplados(_acoplados){
+    method acoplados(_acoplados){
         acoplados = _acoplados
     }
 }
