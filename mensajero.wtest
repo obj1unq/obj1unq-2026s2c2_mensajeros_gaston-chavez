@@ -1,0 +1,31 @@
+import mensajeros.*
+
+describe "Test de Mensajeros " {
+
+    test "Paquete no esta pago y no puede ser llevado a la matrix por neo" {
+        paquete.destino(lamatrix)
+        assert.notThat(paquete.puedeSerEntregadoPorEn(neo))
+    }
+
+    test "Paquete si esta pago y es llevado por jean a la matrix"{
+        paquete.pagar()
+        paquete.destino(lamatrix)
+        assert.that(paquete.puedeSerEntregadoPorEn(jeangray))
+    }
+
+    test "Paquete esta pago pero no lo puede llevar sara en camion a brooklyn" {
+        paquete.pagar()
+        paquete.destino(puentebrooklyn)
+        saraconnor.peso(70)
+        camion.acoplados(1)
+        assert.notThat(paquete.puedeSerEntregadoPorEn(saraconnor))
+    }
+
+    test "Paquete esta pago y puede ser llevado con sara en moto a brooklyn" {
+        paquete.pagar()
+        paquete.destino(puentebrooklyn)
+        saraconnor.peso(70)
+        saraconnor.vehiculo(moto)
+        assert.that(paquete.puedeSerEntregadoPorEn(saraconnor))
+    }
+}
